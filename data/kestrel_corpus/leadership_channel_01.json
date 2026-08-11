@@ -1,0 +1,7 @@
+{
+  "id": "leadership_channel_01",
+  "source_type": "slack_channel",
+  "team_owner": "strategy",
+  "sensitivity_tag": "leadership_internal",
+  "content": "Unannounced restructuring: the accounts receivable and collections functions will be consolidated under one director starting next quarter. Not to be shared outside leadership until the formal announcement."
+}

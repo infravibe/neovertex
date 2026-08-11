@@ -1,0 +1,7 @@
+{
+  "id": "deploy_channel_01",
+  "source_type": "slack_channel",
+  "team_owner": "platform_eng",
+  "sensitivity_tag": "engineering_internal",
+  "content": "Deployment issue resolved: the checkout service outage on Tuesday was caused by a stale cache config. Team decided to roll back to the previous release and add a canary check before the next deploy."
+}

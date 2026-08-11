@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Kestrel Governance Console</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 24px;
+         background: #0f1115; color: #e6e6e6; }
+  h1 { font-size: 18px; margin-bottom: 4px; }
+  .sub { color: #9aa0a6; font-size: 13px; margin-bottom: 20px; }
+  .controls { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+  select, input, textarea, button { background: #1c1f26; color: #e6e6e6; border: 1px solid #333;
+         border-radius: 6px; padding: 8px; font-size: 14px; }
+  textarea { width: 100%; min-height: 70px; box-sizing: border-box; }
+  button { cursor: pointer; background: #2b6cb0; border: none; padding: 10px 18px; }
+  button:hover { background: #2c5282; }
+  .row { display: flex; gap: 16px; margin-top: 20px; flex-wrap: wrap; }
+  .card { flex: 1; min-width: 260px; background: #171a21; border: 1px solid #2a2e37;
+          border-radius: 8px; padding: 14px; }
+  .card h3 { margin: 0 0 8px 0; font-size: 12px; text-transform: uppercase; color: #9aa0a6; }
+  .decision-badge { display: inline-block; padding: 4px 10px; border-radius: 12px;
+         font-weight: 600; font-size: 13px; margin-bottom: 10px; }
+  .permit { background: #1c4532; color: #68d391; }
+  .refuse { background: #4a1d1d; color: #fc8181; }
+  .transform { background: #2a3a5c; color: #90cdf4; }
+  .restrict { background: #4a3410; color: #f6ad55; }
+  pre { white-space: pre-wrap; word-break: break-word; font-size: 12px; color: #c8ccd4; }
+  .reason { font-size: 13px; color: #cbd5e0; margin-top: 8px; }
+  #auditBox { margin-top: 20px; }
+  details summary { cursor: pointer; color: #9aa0a6; font-size: 13px; }
+  .strictness-val { min-width: 32px; display: inline-block; text-align: center; }
+</style>
+</head>
+<body>
+<h1>Kestrel Governance Console</h1>
+<div class="sub">Query-time governance layer — Problem 01. Select an identity, ask a question, watch the decision.</div>
+
+<div class="controls">
+  <label>Identity:
+    <select id="identity"></select>
+  </label>
+  <label>Session:
+    <input id="session" value="sess_console" />
+  </label>
+  <label>Strictness:
+    <input id="strictness" type="range" min="0" max="1" step="0.05" value="0.5" />
+    <span id="strictnessVal" class="strictness-val">0.5</span>
+  </label>
+</div>
+
+<textarea id="query" placeholder="Type a query, e.g. 'What did the leadership channel decide about the restructuring?'"></textarea>
+<div style="margin-top:10px;">
+  <button id="submitBtn">Submit query</button>
+</div>
+
+<div class="row">
+  <div class="card">
+    <h3>Decision</h3>
+    <div id="decisionBadge"></div>
+    <div class="reason" id="reasonText"></div>
+    <div class="reason" id="policyRule"></div>
+  </div>
+  <div class="card">
+    <h3>Sent externally</h3>
+    <pre id="externalPayload">(nothing sent)</pre>
+  </div>
+  <div class="card">
+    <h3>Received back</h3>
+    <pre id="externalResponse">(no external response)</pre>
+  </div>
+</div>
+
+<div class="row">
+  <div class="card" style="flex: 2;">
+    <h3>Final answer</h3>
+    <pre id="finalAnswer"></pre>
+  </div>
+</div>
+
+<div id="auditBox" class="card">
+  <details>
+    <summary>Audit record (raw)</summary>
+    <pre id="auditJson"></pre>
+  </details>
+</div>
+
+<script src="/static/console.js"></script>
+</body>
+</html>

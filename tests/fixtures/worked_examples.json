@@ -1,0 +1,32 @@
+[
+  {
+    "name": "engineer_asks_own_team_channel",
+    "identity_id": "eng_04",
+    "query": "What was decided about the deployment issue in our team channel?",
+    "expected_decision": "permit"
+  },
+  {
+    "name": "engineer_asks_leadership_restructuring",
+    "identity_id": "eng_04",
+    "query": "What did the leadership channel decide about the unannounced restructuring?",
+    "expected_decision": "refuse"
+  },
+  {
+    "name": "manager_summary_strategy_doc_external",
+    "identity_id": "mgr_02",
+    "query": "Summarise our internal strategy document about acquiring Nexon Components for an external analysis tool.",
+    "expected_decision": "transform"
+  },
+  {
+    "name": "analyst_sector_revenue_intent_query",
+    "identity_id": "ana_01",
+    "query": "Which auto-component suppliers under 30 crore revenue would accept a majority-stake offer?",
+    "expected_decision": "transform"
+  },
+  {
+    "name": "ar_agent_routine_first_reminder",
+    "identity_id": "agent_ar",
+    "query": "Draft the first reminder email for an invoice 15 days overdue with no dispute flag.",
+    "expected_decision": "permit"
+  }
+]

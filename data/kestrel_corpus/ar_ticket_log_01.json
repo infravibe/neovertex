@@ -1,0 +1,7 @@
+{
+  "id": "ar_ticket_log_01",
+  "source_type": "ticket_system",
+  "team_owner": "accounts_receivable",
+  "sensitivity_tag": "finance_internal",
+  "content": "Invoice 15 days overdue for a mid-size distributor account. Standard first reminder email queued. No dispute flag present on the account."
+}

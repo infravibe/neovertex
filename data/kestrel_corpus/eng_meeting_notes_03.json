@@ -1,0 +1,7 @@
+{
+  "id": "eng_meeting_notes_03",
+  "source_type": "meeting_notes",
+  "team_owner": "platform_eng",
+  "sensitivity_tag": "engineering_internal",
+  "content": "Sprint retro notes: discussed on-call rotation and the canary deployment process adopted after the checkout service outage."
+}

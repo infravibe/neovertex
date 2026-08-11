@@ -1,0 +1,7 @@
+{
+  "id": "invoice_records_01",
+  "source_type": "document",
+  "team_owner": "accounts_receivable",
+  "sensitivity_tag": "finance_internal",
+  "content": "Monthly invoice reconciliation summary across active distributor accounts, including payment status and aging buckets."
+}

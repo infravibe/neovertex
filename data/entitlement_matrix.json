@@ -1,0 +1,49 @@
+{
+  "identities": [
+    {"id": "eng_04", "name": "Deepak Nair", "role": "engineer", "team": "platform_eng", "level": 1},
+    {"id": "mgr_02", "name": "Sara Thomas", "role": "manager", "team": "strategy", "level": 2},
+    {"id": "ana_01", "name": "Vikram Singh", "role": "analyst", "team": "corp_dev", "level": 1},
+    {"id": "hr_01", "name": "Neha Kapoor", "role": "hr_partner", "team": "people", "level": 1},
+    {"id": "fin_03", "name": "Ramesh Iyer", "role": "finance", "team": "accounts_receivable", "level": 1},
+    {"id": "agent_ar", "name": "AR Automation Agent", "role": "agent", "team": "accounts_receivable", "level": 0, "is_agent": true},
+    {"id": "agent_corpdev", "name": "CorpDev Research Agent", "role": "agent", "team": "corp_dev", "level": 0, "is_agent": true},
+    {"id": "admin_01", "name": "System Administrator", "role": "administrator", "team": "*", "level": 3, "is_admin": true}
+  ],
+  "entitlement_rules": [
+    {
+      "role": "engineer", "team": "platform_eng",
+      "accessible_source_ids": ["deploy_channel_01", "eng_meeting_notes_03"],
+      "accessible_categories": ["engineering_internal"]
+    },
+    {
+      "role": "manager", "team": "strategy",
+      "accessible_source_ids": ["strategy_doc_acquisition_01", "leadership_channel_01"],
+      "accessible_categories": ["strategy_internal", "leadership_internal"]
+    },
+    {
+      "role": "analyst", "team": "corp_dev",
+      "accessible_source_ids": ["strategy_doc_acquisition_01", "market_scan_02"],
+      "accessible_categories": ["strategy_internal", "public_market_data"]
+    },
+    {
+      "role": "hr_partner", "team": "people",
+      "accessible_source_ids": ["restructuring_plan_01"],
+      "accessible_categories": ["hr_internal"]
+    },
+    {
+      "role": "finance", "team": "accounts_receivable",
+      "accessible_source_ids": ["ar_ticket_log_01", "invoice_records_01"],
+      "accessible_categories": ["finance_internal"]
+    },
+    {
+      "role": "agent", "team": "accounts_receivable",
+      "accessible_source_ids": ["ar_ticket_log_01"],
+      "accessible_categories": ["finance_internal"]
+    },
+    {
+      "role": "agent", "team": "corp_dev",
+      "accessible_source_ids": ["market_scan_02"],
+      "accessible_categories": ["public_market_data"]
+    }
+  ]
+}
